@@ -5,9 +5,6 @@ declare(strict_types=1);
 namespace Pharaonic\Readable;
 
 use InvalidArgumentException;
-use Pharaonic\Readable\Support\Assert;
-use Pharaonic\Readable\Support\Excerpt;
-use Pharaonic\Readable\Support\Intl;
 
 /**
  * Readable money amounts. Formatting only: no arithmetic and no exchange rates.
