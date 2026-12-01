@@ -8,7 +8,6 @@ use DateTimeImmutable;
 use DateTimeInterface;
 use Exception;
 use InvalidArgumentException;
-use Pharaonic\Readable\Support\Excerpt;
 
 /**
  * Readable durations in English: "1 hour 1 minute", or "1h 1m" in short form.
