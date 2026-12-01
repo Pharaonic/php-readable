@@ -34,7 +34,7 @@ git remote add upstream https://github.com/Pharaonic/php-readable.git
 
 ## Choose the target branch
 
-Check out the branch that matches the PHP version you are targeting:
+Check out the branch that matches the PHP version you are targeting. For a bug fix, use the oldest line that has the bug:
 
 ```bash
 git checkout 8.3.x
@@ -86,7 +86,7 @@ All checks must pass. CI also runs the tests with the lowest allowed dependency 
 git push origin fix/compact-rounding
 ```
 
-Open the pull request against the version branch you started from, and fill in the pull request template. Do not submit the same change to multiple version branches unless asked to.
+Open the pull request against the version branch you started from, and fill in the pull request template. Maintainers port fixes from the oldest affected line to the newer lines, so do not submit the same change to several branches.
 
 ## Code of Conduct
 
