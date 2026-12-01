@@ -5,8 +5,7 @@ declare(strict_types=1);
 namespace Pharaonic\Readable;
 
 use InvalidArgumentException;
-use Pharaonic\Readable\Support\Assert;
-use Pharaonic\Readable\Support\Intl;
+use Pharaonic\Readable\Services\Integration\IntlService;
 
 /**
  * Readable numbers.
@@ -48,10 +47,10 @@ final class Number
         $number = self::withoutNegativeZero($number, $decimals);
 
         if ($locale !== null) {
-            $formatter = Intl::formatter($locale, 'DECIMAL');
-            Intl::fractionDigits($formatter, $decimals, $trimZeros);
+            $formatter = IntlService::formatter($locale, 'DECIMAL');
+            IntlService::fractionDigits($formatter, $decimals, $trimZeros);
 
-            return Intl::result($formatter->format($number), $formatter);
+            return IntlService::result($formatter->format($number), $formatter);
         }
 
         $formatted = is_int($number)
@@ -102,10 +101,10 @@ final class Number
         Assert::decimals($decimals);
 
         if ($locale !== null) {
-            $formatter = Intl::formatter($locale, 'PERCENT');
-            Intl::fractionDigits($formatter, $decimals);
+            $formatter = IntlService::formatter($locale, 'PERCENT');
+            IntlService::fractionDigits($formatter, $decimals);
 
-            return Intl::result($formatter->format(self::withoutNegativeZero($ratio, $decimals + 2)), $formatter);
+            return IntlService::result($formatter->format(self::withoutNegativeZero($ratio, $decimals + 2)), $formatter);
         }
 
         $percent = $ratio * 100;
@@ -125,9 +124,9 @@ final class Number
     public static function ordinal(int $number, ?string $locale = null): string
     {
         if ($locale !== null) {
-            $formatter = Intl::formatter($locale, 'ORDINAL');
+            $formatter = IntlService::formatter($locale, 'ORDINAL');
 
-            return Intl::result($formatter->format($number), $formatter);
+            return IntlService::result($formatter->format($number), $formatter);
         }
 
         $lastTwo = abs($number % 100);
@@ -152,8 +151,8 @@ final class Number
         Assert::finite($number);
 
         if ($locale !== null) {
-            $formatter = Intl::formatter($locale, 'SPELLOUT');
-            $words = Intl::result($formatter->format($number), $formatter);
+            $formatter = IntlService::formatter($locale, 'SPELLOUT');
+            $words = IntlService::result($formatter->format($number), $formatter);
 
             // In Arabic the conjunction "و" attaches to the following word.
             return preg_match('/^ar(?:[_-]|$)/i', $locale) === 1 ? str_replace('و ', 'و', $words) : $words;
