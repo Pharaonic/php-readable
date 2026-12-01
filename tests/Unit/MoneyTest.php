@@ -61,6 +61,23 @@ it('never prints negative zero with a locale', function () {
         ->and(Money::format(-0.005, 'USD', null, 'en_US'))->toBe('-$0.01');
 })->skip(withoutIntl(), 'ext-intl is not installed.');
 
+it('never prints negative zero when Intl uses other currency digits than ISO 4217', function (string $currency, string $locale) {
+    // Intl decides the digits with a locale (IQD has 0 in ICU, 3 in ISO 4217), so take the amount from Intl itself.
+    $digits = (new NumberFormatter($locale . '@currency=' . $currency, NumberFormatter::CURRENCY))
+        ->getAttribute(NumberFormatter::MAX_FRACTION_DIGITS);
+    $amount = -0.4 / 10 ** $digits;
+
+    expect(Money::format($amount, $currency, null, $locale))->toBe(Money::format(0, $currency, null, $locale))
+        ->and(Money::format(-$amount * 2, $currency, null, $locale))->not->toBe(Money::format(0, $currency, null, $locale));
+})->with([
+    'IQD in en_US' => ['IQD', 'en_US'],
+    'IQD in de_DE' => ['IQD', 'de_DE'],
+    'IQD in ar_EG' => ['IQD', 'ar_EG'],
+    'IRR in en_US' => ['IRR', 'en_US'],
+    'YER in ar_EG' => ['YER', 'ar_EG'],
+    'USD in en_US' => ['USD', 'en_US'],
+])->skip(withoutIntl(), 'ext-intl is not installed.');
+
 it('needs ext-intl to format money with a locale', function () {
     Money::format(1, 'USD', null, 'en_US');
 })->skip(! withoutIntl(), 'ext-intl is installed.')->throws(MissingIntlExtension::class);
