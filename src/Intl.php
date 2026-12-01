@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pharaonic\Readable\Support;
+namespace Pharaonic\Readable;
 
 use IntlException;
 use InvalidArgumentException;
