@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace Pharaonic\Readable;
 
 use InvalidArgumentException;
-use Pharaonic\Readable\Support\Assert;
-use Pharaonic\Readable\Support\Excerpt;
 
 /**
  * Readable byte sizes.

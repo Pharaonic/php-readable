@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Pharaonic\Readable\Exceptions;
 
-use Pharaonic\Readable\Support\Excerpt;
+use Pharaonic\Readable\Excerpt;
 use RuntimeException;
 
 /**
