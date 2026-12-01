@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented in this file.
 
+## 8.1.3 - Unreleased
+
+### Fixed
+
+- `Money::format()` with a `$locale` no longer prints a negative zero for currencies whose Intl fraction digits differ from ISO 4217: `Money::format(-0.4, 'IQD', locale: 'en_US')` returned `"-IQD 0"` and now returns `"IQD 0"`. The amount is compared with Intl's own formatted zero instead of being rounded with the ISO 4217 digits.
+
+### Changed
+
+- The internal `Support\Assert` and `Support\Excerpt` helpers moved to `Pharaonic\Readable`, and `Support\Intl` became `Pharaonic\Readable\Services\Integration\IntlService`. They stay `@internal` and are not part of the public API.
+- The documentation has an upgrade guide.
+- CI runs validation, style, static analysis, tests, the security audit and an archive check in order, behind one quality gate.
+
 ## 8.1.2 - 2026-10-11
 
 ### Fixed
