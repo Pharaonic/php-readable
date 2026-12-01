@@ -35,7 +35,8 @@
   "require-dev": {
     "laravel/pint": "^1.20",
     "pestphp/pest": "^3.8",
-    "phpstan/phpstan": "^2.1"
+    "phpstan/phpstan": "^2.1",
+    "phpunit/phpunit": "^11.5.50"
   },
   "suggest": {
     "ext-intl": "Required only when passing a $locale to the Number, Money and Bytes formatters."
