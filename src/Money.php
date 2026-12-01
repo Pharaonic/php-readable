@@ -5,9 +5,7 @@ declare(strict_types=1);
 namespace Pharaonic\Readable;
 
 use InvalidArgumentException;
-use Pharaonic\Readable\Support\Assert;
-use Pharaonic\Readable\Support\Excerpt;
-use Pharaonic\Readable\Support\Intl;
+use Pharaonic\Readable\Services\Integration\IntlService;
 
 /**
  * Readable money amounts. Formatting only: no arithmetic and no exchange rates.
@@ -47,18 +45,24 @@ final class Money
         }
 
         if ($locale !== null) {
-            // Like the built-in path, an amount that rounds to zero must not print as "-$0.00".
-            if ($amount < 0 && round($amount, $decimals ?? self::fractionDigits($currency)) == 0) {
-                $amount = 0;
-            }
-
-            $formatter = Intl::formatter($locale, 'CURRENCY');
+            $formatter = IntlService::formatter($locale, 'CURRENCY');
 
             if ($decimals !== null) {
-                Intl::fractionDigits($formatter, $decimals);
+                IntlService::fractionDigits($formatter, $decimals);
             }
 
-            return Intl::result($formatter->formatCurrency($amount, $currency), $formatter);
+            // Like the built-in path, an amount that rounds to zero must not print as "-$0.00". Intl rounds
+            // with its own currency digits, which can differ from ISO 4217 (IQD has 0, not 3), so compare
+            // against Intl's own zero instead of rounding here.
+            if ($amount < 0) {
+                $zero = IntlService::result($formatter->formatCurrency(0, $currency), $formatter);
+
+                if (IntlService::result($formatter->formatCurrency(abs($amount), $currency), $formatter) === $zero) {
+                    return $zero;
+                }
+            }
+
+            return IntlService::result($formatter->formatCurrency($amount, $currency), $formatter);
         }
 
         $decimals ??= self::fractionDigits($currency);
