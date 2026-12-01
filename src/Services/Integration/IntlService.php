@@ -2,18 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Pharaonic\Readable;
+namespace Pharaonic\Readable\Services\Integration;
 
 use IntlException;
 use InvalidArgumentException;
 use NumberFormatter;
 use Pharaonic\Readable\Exceptions\MissingIntlExtension;
+use Pharaonic\Readable\Excerpt;
 use ValueError;
 
 /**
- * @internal
+ * @internal Integration with ext-intl's NumberFormatter.
  */
-final class Intl
+final class IntlService
 {
     /**
      * Create a NumberFormatter that rounds half away from zero, like number_format().

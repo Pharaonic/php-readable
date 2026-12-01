@@ -10,7 +10,7 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
-- The internal `Assert`, `Excerpt` and `Intl` helpers moved from `Pharaonic\Readable\Support` to `Pharaonic\Readable`. They stay `@internal` and are not part of the public API.
+- The internal `Support\Assert` and `Support\Excerpt` helpers moved to `Pharaonic\Readable`, and `Support\Intl` became `Pharaonic\Readable\Services\Integration\IntlService`. They stay `@internal` and are not part of the public API.
 - The documentation has an upgrade guide.
 - CI runs validation, style, static analysis, tests, the security audit and an archive check in order, behind one quality gate.
 
