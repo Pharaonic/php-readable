@@ -18,7 +18,7 @@ One branch per PHP minor, each requiring exactly that minor (`"php": ">=8.N <8.N
 
 ## Public API invariants
 
-- The public API is the static methods of `Arr`, `Str`, `Number`, `Bytes`, `Money` and `Duration`, and `Exceptions\MissingIntlExtension`. `Assert`, `Excerpt` and `Intl` are `@internal` helpers, not part of the public API.
+- The public API is the static methods of `Arr`, `Str`, `Number`, `Bytes`, `Money` and `Duration`, and `Exceptions\MissingIntlExtension`. `Assert`, `Excerpt` and `Services\Integration\IntlService` are `@internal`, not part of the public API.
 - Without a `$locale`, output comes from the built-in English formatter and is identical on every machine, with or without `ext-intl`.
 - With a `$locale`, `ext-intl` is used; without it, `MissingIntlExtension` is thrown. Invalid locales never leak `ValueError` or `IntlException`.
 - Rounding is half away from zero everywhere, a rounded value carries to the next unit (`999 999 B` is `1 MB`), and no formatter prints negative zero.
