@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented in this file.
 
-## 8.3.3 - Unreleased
+## 8.3.3 - 2026-12-01
 
 ### Fixed
 
